@@ -1,0 +1,9 @@
+# Lo que NO se sube a GitHub (documentos personales y archivos de trabajo)
+.obsidian/
+.vscode/
+*.docx
+*.pdf
+*.zip
+prompts_imagenes.md
+prompt_jefe_chatgpt.txt
+img/*.json

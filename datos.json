@@ -1,0 +1,44 @@
+{
+    "datos": [
+        {
+            "icono": "🧴",
+            "texto": "Una botella de plástico puede tardar hasta 450 años en degradarse. ¡Usa una botella reutilizable!"
+        },
+        {
+            "icono": "🥫",
+            "texto": "Una lata de aluminio puede tardar unos 200 años en degradarse, pero se puede reciclar muchas veces."
+        },
+        {
+            "icono": "🛍️",
+            "texto": "Una bolsa de plástico puede tardar más de 100 años en degradarse. Lleva tu propia bolsa de tela al súper."
+        },
+        {
+            "icono": "🥡",
+            "texto": "El unicel casi no se degrada: puede durar cientos de años en el agua y los animales lo confunden con comida."
+        },
+        {
+            "icono": "🌎",
+            "texto": "Solo cerca del 2.5% del agua del planeta es dulce, y la mayor parte está congelada. ¡Cada gota cuenta!"
+        },
+        {
+            "icono": "🪥",
+            "texto": "Una llave abierta puede gastar alrededor de 12 litros de agua por minuto. Ciérrala mientras te cepillas los dientes."
+        },
+        {
+            "icono": "🛢️",
+            "texto": "Un solo litro de aceite usado puede contaminar miles de litros de agua. Nunca lo tires por el fregadero."
+        },
+        {
+            "icono": "🌧️",
+            "texto": "La basura que tiramos en la calle, la lluvia la arrastra al drenaje y termina en los ríos y en el mar."
+        },
+        {
+            "icono": "🐟",
+            "texto": "Los peces y las tortugas pueden comerse pedacitos de plástico y enfermarse. Un río limpio es un río con vida."
+        },
+        {
+            "icono": "🚿",
+            "texto": "Bañarte en 5 minutos en lugar de 15 puede ahorrar más de 100 litros de agua."
+        }
+    ]
+}

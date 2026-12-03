@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaRescate</title>
+    <!-- Ícono de la pestaña (antes salía error 404 porque no había ninguno) -->
+    <link rel="icon" href="../img/gota.png">
+    <!-- Letra redondita de Google Fonts (si no hay internet, usa otra parecida) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Fondo decorativo: rayos de luz, olas y burbujas (solo es CSS, no afecta al juego) -->
+    <div class="oceano" aria-hidden="true">
+        <div class="rayos"></div>
+        <span class="burbuja" style="--x: 5%;  --t: 11s; --d: 0s;  --s: 14px;"></span>
+        <span class="burbuja" style="--x: 14%; --t: 8s;  --d: 3s;  --s: 22px;"></span>
+        <span class="burbuja" style="--x: 23%; --t: 13s; --d: 1s;  --s: 10px;"></span>
+        <span class="burbuja" style="--x: 32%; --t: 9s;  --d: 5s;  --s: 18px;"></span>
+        <span class="burbuja" style="--x: 41%; --t: 12s; --d: 2s;  --s: 12px;"></span>
+        <span class="burbuja" style="--x: 52%; --t: 10s; --d: 6s;  --s: 26px;"></span>
+        <span class="burbuja" style="--x: 61%; --t: 14s; --d: 0s;  --s: 9px;"></span>
+        <span class="burbuja" style="--x: 70%; --t: 9s;  --d: 4s;  --s: 16px;"></span>
+        <span class="burbuja" style="--x: 79%; --t: 11s; --d: 7s;  --s: 20px;"></span>
+        <span class="burbuja" style="--x: 88%; --t: 13s; --d: 2s;  --s: 11px;"></span>
+        <span class="burbuja" style="--x: 95%; --t: 10s; --d: 5s;  --s: 15px;"></span>
+        <div class="ola ola1"></div>
+        <div class="ola ola2"></div>
+        <div class="ola ola3"></div>
+    </div>
+
+    <!-- ===== PANTALLA 1: MENÚ ===== -->
+    <div id="menu" class="pantalla">
+        <div class="tarjeta vidrio">
+            <img class="logo" src="../img/gota.png" alt="Gota de agua">
+            <h1>AquaRescate</h1>
+            <p class="subtitulo">¡Limpia el río antes de que la contaminación llegue al 100%!</p>
+
+            <div class="controles">
+                <div class="control">
+                    <span class="teclas"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+                    <span class="o">o</span>
+                    <span class="teclas"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+                    <span>para moverte</span>
+                </div>
+                <div class="control"><img src="../img/botella.png" alt="">Recoge la basura: <b>+10 puntos</b></div>
+                <div class="control"><img src="../img/pez1.png" alt="">Esquiva los peces: <b>−1 vida</b></div>
+                <div class="control"><span class="icono">🏆</span>Supera <b>5 niveles</b> y derrota al <b>jefe final</b></div>
+            </div>
+
+            <button id="btnJugar" class="boton">Jugar</button>
+        </div>
+    </div>
+
+    <!-- ===== PANTALLA 2: JUEGO ===== -->
+    <div id="pantallaJuego" class="pantalla oculto">
+        <!-- Marcador: puntos, vidas y contaminación -->
+        <div id="marcador" class="vidrio">
+            <!-- Nivel y lo que falta para pasarlo -->
+            <div class="dato nivel">
+                <span id="textoNivel" class="insignia-nivel">Nivel 1/5</span>
+                <span id="textoMeta" class="valor chico">🗑️ 0 / 10</span>
+            </div>
+
+            <div class="dato">
+                <span class="etiqueta">Puntos</span>
+                <span id="puntos" class="valor">0</span>
+            </div>
+
+            <!-- 5 corazones = 5 vidas (VIDAS_INICIALES en config.js) -->
+            <div id="datoVidas" class="dato vidas">
+                <img class="corazon" src="../img/corazon.png" alt="Vida">
+                <img class="corazon" src="../img/corazon.png" alt="Vida">
+                <img class="corazon" src="../img/corazon.png" alt="Vida">
+                <img class="corazon" src="../img/corazon.png" alt="Vida">
+                <img class="corazon" src="../img/corazon.png" alt="Vida">
+            </div>
+
+            <div id="datoContaminacion" class="dato contaminacion">
+                <span class="etiqueta">Contaminación</span>
+                <div class="barra">
+                    <div id="barraContaminacion" class="liquido"></div>
+                </div>
+                <span id="textoContaminacion" class="valor chico">0%</span>
+            </div>
+        </div>
+
+        <!-- Aquí se dibuja el juego -->
+        <div id="marco" class="marco">
+            <canvas id="juego" width="800" height="600"></canvas>
+
+            <!-- Pantalla que aparece encima del río antes de cada nivel.
+                 El juego espera hasta que se pica el botón. -->
+            <div id="avisoNivel" class="aviso-nivel oculto">
+                <span id="avisoSuperado" class="aviso-superado"></span>
+                <!-- Cómo vas: puntos, vidas y contaminación (solo después de superar un nivel) -->
+                <div id="avisoResumen" class="aviso-resumen oculto">
+                    <span>⭐ <b id="resumenPuntos">0</b> puntos</span>
+                    <span>❤️ <b id="resumenVidas">5</b> vidas</span>
+                    <span>🏭 <b id="resumenContaminacion">0%</b></span>
+                </div>
+                <span id="avisoNumero" class="aviso-numero">Nivel 1 de 5</span>
+                <h2 id="avisoTitulo">Recoge la basura</h2>
+                <p id="avisoTexto"></p>
+                <button id="btnComenzarNivel" class="boton">¡Comenzar!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== PANTALLA 3: FINAL (aparece encima del juego al ganar o perder) ===== -->
+    <div id="pantallaFinal" class="oculto">
+        <div id="tarjetaFinal" class="tarjeta vidrio">
+            <div id="iconoFinal" class="icono-final">🏆</div>
+            <h2 id="tituloFinal">¡Río limpio!</h2>
+            <p id="mensajeFinal" class="subtitulo"></p>
+
+            <div class="resultados">
+                <div class="resultado">
+                    <span class="etiqueta">Puntos</span>
+                    <span id="puntosFinal" class="valor">0</span>
+                </div>
+                <div class="resultado">
+                    <span class="etiqueta">Basura recogida</span>
+                    <span id="basuraFinal" class="valor">0</span>
+                </div>
+            </div>
+
+            <!-- Aquí se pone un dato que se carga de datos.json con fetch -->
+            <div class="dato-agua">
+                <span id="iconoDato" class="icono-dato">💧</span>
+                <div>
+                    <span class="etiqueta">¿Sabías que...?</span>
+                    <p id="textoDato">Cargando dato...</p>
+                </div>
+            </div>
+
+            <button id="btnReiniciar" class="boton">Jugar de nuevo</button>
+        </div>
+    </div>
+
+    <!-- JavaScript del juego, repartido en archivos.
+         EL ORDEN IMPORTA: primero lo básico y al final juego.js, que usa todo lo demás. -->
+    <script src="js/config.js"></script>        <!-- canvas, medidas y datos de la partida -->
+    <script src="js/herramientas.js"></script>  <!-- dibujarObjeto y seTocan -->
+    <script src="js/teclado.js"></script>       <!-- flechas y WASD -->
+    <script src="js/escenario.js"></script>     <!-- río, orillas, agua café y árboles -->
+    <script src="js/lancha.js"></script>        <!-- clase Lancha -->
+    <script src="js/basura.js"></script>        <!-- clase Basura -->
+    <script src="js/peces.js"></script>         <!-- clase Pez -->
+    <script src="js/jefe.js"></script>          <!-- clase Jefe (Basurón, nivel 5) -->
+    <script src="js/marcador.js"></script>      <!-- nivel, puntos, vidas y contaminación -->
+    <script src="js/niveles.js"></script>       <!-- los 5 niveles y el aviso de cada nivel -->
+    <script src="js/pantallaFinal.js"></script> <!-- ganar/perder y el fetch de datos.json -->
+    <script src="js/juego.js"></script>         <!-- ciclo del juego y botones -->
+</body>
+</html>
