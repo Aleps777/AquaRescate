@@ -6,7 +6,7 @@
 // Crear la imagen y decirle de qué archivo cargarse (src).
 // El navegador la empieza a descargar desde que abre la página.
 const imgFondo = new Image();
-imgFondo.src = "../img/fondo.png";
+imgFondo.src = "../img/fondo.jpg"; // JPG: pesa mucho menos y el fondo no necesita transparencia
 
 const imgArbol = new Image();
 imgArbol.src = "../img/arbol.png";

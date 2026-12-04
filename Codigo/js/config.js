@@ -11,7 +11,7 @@ const canvas = document.getElementById("juego");
 const ctx = canvas.getContext("2d");
 
 // Ancho de cada orilla (pasto) en pixeles. El río queda en medio.
-// Lo medimos en la imagen fondo.png: el agua empieza más o menos en el pixel 145.
+// Lo medimos en la imagen del fondo: el agua empieza más o menos en el pixel 145.
 const ANCHO_ORILLA = 145;
 
 // ===== DATOS DE LA PARTIDA =====
