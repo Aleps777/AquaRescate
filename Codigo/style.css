@@ -929,7 +929,7 @@ kbd {
 }
 
 /* =========================================================
-   CONTROLES PARA CELULAR (flechas en la pantalla)
+   CONTROLES PARA CELULAR (joystick en la pantalla)
    Solo se ven en pantallas táctiles (pointer: coarse = se usa con el dedo).
    ========================================================= */
 .controles-tactiles {
@@ -950,77 +950,91 @@ kbd {
         display: none !important;
     }
 
-    /* Dejamos espacio abajo para las flechas, y el río se hace un poco más chico si hace falta */
+    /* Dejamos espacio abajo para el joystick, y el río se hace un poco más chico si hace falta */
     :root {
-        --ancho-juego: min(800px, calc(100vw - 32px), calc((100vh - 360px) * 4 / 3));
+        --ancho-juego: min(800px, calc(100vw - 32px), calc((100vh - 340px) * 4 / 3));
     }
 
     #pantallaJuego {
-        padding-bottom: 210px;
+        padding-bottom: 190px;
     }
 
-    /* Cruz de 4 flechas fija abajo, al centro */
+    /* El joystick va fijo abajo, al centro */
     .controles-tactiles {
         position: fixed;
         z-index: 5;                 /* debajo de la pantalla final (z-index 10) */
         left: 50%;
-        bottom: max(14px, env(safe-area-inset-bottom));
+        bottom: max(18px, env(safe-area-inset-bottom));
         transform: translateX(-50%);
-        display: grid;
-        grid-template-columns: repeat(3, 62px);
-        grid-template-rows: repeat(3, 62px);
-        grid-template-areas:
-            ".         arriba    ."
-            "izquierda .         derecha"
-            ".         abajo     .";
-        gap: 4px;
-        padding: 10px;
-        border-radius: 50%;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 70%);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
+        display: block;
         /* Que el dedo no haga zoom, ni scroll, ni seleccione texto */
         touch-action: none;
         -webkit-user-select: none;
         user-select: none;
         -webkit-touch-callout: none;
-    }
-
-    .boton-direccion {
-        border: none;
-        border-radius: 18px;
-        font-family: inherit;
-        font-size: 1.5rem;
-        color: var(--blanco);
-        cursor: pointer;
-        touch-action: none;
         -webkit-tap-highlight-color: transparent;
-        background: linear-gradient(180deg, #5eead4 0%, var(--turquesa) 45%, #0891b2 100%);
-        box-shadow:
-            0 5px 0 #0e7490,
-            0 8px 16px rgba(8, 145, 178, 0.45),
-            inset 0 2px 0 rgba(255, 255, 255, 0.55);
-        text-shadow: 0 2px 0 rgba(14, 116, 144, 0.7);
-        transition: transform 0.08s ease, box-shadow 0.08s ease;
     }
 
-    /* Al presionarlo se "hunde" */
-    .boton-direccion:active {
-        transform: translateY(4px);
+    /* Base: un círculo de vidrio con un anillo de agua alrededor */
+    .joystick {
+        position: relative;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        touch-action: none;
+        background:
+            radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.06) 0 38%, transparent 39%),
+            radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.28), rgba(14, 116, 144, 0.35) 70%);
+        border: 2px solid rgba(255, 255, 255, 0.55);
         box-shadow:
-            0 1px 0 #0e7490,
-            0 3px 8px rgba(8, 145, 178, 0.4),
-            inset 0 2px 0 rgba(255, 255, 255, 0.55);
+            inset 0 0 0 10px rgba(255, 255, 255, 0.08),
+            inset 0 6px 18px rgba(0, 40, 80, 0.35),
+            0 10px 26px rgba(0, 30, 70, 0.35),
+            0 0 22px rgba(94, 234, 212, 0.35);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
     }
 
-    .boton-direccion.arriba    { grid-area: arriba; }
-    .boton-direccion.abajo     { grid-area: abajo; }
-    .boton-direccion.izquierda { grid-area: izquierda; }
-    .boton-direccion.derecha   { grid-area: derecha; }
+    /* Anillo interior punteado: marca hasta dónde llega la palanca */
+    .joystick::before {
+        content: "";
+        position: absolute;
+        inset: 16px;
+        border-radius: 50%;
+        border: 2px dashed rgba(255, 255, 255, 0.35);
+        pointer-events: none;
+    }
+
+    /* Palanca: la bolita que se arrastra (el JS la mueve con transform) */
+    .palanca {
+        position: absolute;
+        left: calc(50% - 32px);
+        top: calc(50% - 32px);
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        pointer-events: none;
+        background: radial-gradient(circle at 35% 30%, #ffffff 0 12%, #5eead4 30%, var(--turquesa) 60%, #0e7490 100%);
+        border: 2px solid rgba(255, 255, 255, 0.85);
+        box-shadow:
+            0 6px 0 rgba(14, 116, 144, 0.9),
+            0 10px 18px rgba(0, 40, 80, 0.45),
+            inset 0 -4px 8px rgba(0, 60, 90, 0.35);
+        transition: transform 0.12s ease-out; /* al soltarla regresa suave al centro */
+    }
+
+    /* Mientras se arrastra, la palanca sigue al dedo sin retraso y brilla */
+    .joystick.activo .palanca {
+        transition: none;
+        box-shadow:
+            0 6px 0 rgba(14, 116, 144, 0.9),
+            0 10px 18px rgba(0, 40, 80, 0.45),
+            0 0 22px rgba(250, 204, 21, 0.75),
+            inset 0 -4px 8px rgba(0, 60, 90, 0.35);
+    }
 }
 
-/* Celular acostado: el río se ve con la altura normal y las flechas se van a la esquina izquierda */
+/* Celular acostado: el río se ve con la altura normal y el joystick se va a la esquina izquierda */
 @media (pointer: coarse) and (orientation: landscape) {
     :root {
         --ancho-juego: min(800px, calc(100vw - 32px), calc((100vh - 150px) * 4 / 3));
@@ -1031,9 +1045,7 @@ kbd {
     }
 
     .controles-tactiles {
-        left: max(14px, env(safe-area-inset-left));
+        left: max(18px, env(safe-area-inset-left));
         transform: none;
-        grid-template-columns: repeat(3, 52px);
-        grid-template-rows: repeat(3, 52px);
     }
 }

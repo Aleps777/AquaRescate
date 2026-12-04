@@ -31,6 +31,12 @@ class Lancha {
             this.x = this.x + this.velocidad;
         }
 
+        // Joystick del celular: joystick.x y joystick.y van de -1 a 1.
+        // Si la palanca está a la mitad (0.5), la lancha va a la mitad de su velocidad;
+        // si está en la orilla (1), va a toda velocidad. Si no se toca, valen 0 y no pasa nada.
+        this.x = this.x + joystick.x * this.velocidad;
+        this.y = this.y + joystick.y * this.velocidad;
+
         // Límites: la lancha no puede salirse del agua
         // Izquierda: no puede entrar a la orilla izquierda
         if (this.x < ANCHO_ORILLA) {
