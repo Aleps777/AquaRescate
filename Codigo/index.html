@@ -6,6 +6,13 @@
     <title>AquaRescate</title>
     <!-- Ícono de la pestaña (antes salía error 404 porque no había ninguno) -->
     <link rel="icon" href="../img/gota.png">
+    <!-- PWA: con esto el celular puede instalar el juego como una app -->
+    <link rel="manifest" href="../manifest.webmanifest">       <!-- nombre, ícono y colores de la app -->
+    <meta name="theme-color" content="#0369a1">                <!-- color de la barra de arriba del celular -->
+    <link rel="apple-touch-icon" href="../img/icono-apple.png"> <!-- ícono en iPhone -->
+    <meta name="apple-mobile-web-app-capable" content="yes">    <!-- en iPhone se abre sin la barra de Safari -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="AquaRescate">
     <!-- Letra redondita de Google Fonts (si no hay internet, usa otra parecida) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -54,6 +61,13 @@
             </div>
 
             <button id="btnJugar" class="boton">Jugar</button>
+
+            <!-- Instalar como app (instalar.js decide si se muestran) -->
+            <button id="btnInstalar" class="boton-instalar oculto">📲 Instalar app</button>
+            <p id="avisoIphone" class="aviso-iphone oculto">
+                📲 <b>Instálalo como app:</b> toca <b>Compartir</b> <span class="icono-compartir">⬆️</span>
+                y luego <b>"Agregar a inicio"</b>.
+            </p>
         </div>
     </div>
 
@@ -165,6 +179,7 @@
     <script src="js/marcador.js"></script>      <!-- nivel, puntos, vidas y contaminación -->
     <script src="js/niveles.js"></script>       <!-- los 5 niveles y el aviso de cada nivel -->
     <script src="js/pantallaFinal.js"></script> <!-- ganar/perder y el fetch de datos.json -->
+    <script src="js/instalar.js"></script>      <!-- PWA: instalar el juego como app -->
     <script src="js/juego.js"></script>         <!-- ciclo del juego y botones -->
 </body>
 </html>

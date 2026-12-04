@@ -1049,3 +1049,83 @@ kbd {
         transform: none;
     }
 }
+
+/* =========================================================
+   INSTALAR COMO APP (PWA)
+   El botón y el aviso empiezan ocultos; instalar.js los muestra
+   solo cuando el celular puede instalar el juego.
+   ========================================================= */
+.boton-instalar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 18px auto 0;
+    padding: 10px 26px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    font-family: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--blanco);
+    cursor: pointer;
+    /* Vidrio con un borde de colores que gira */
+    background:
+        linear-gradient(180deg, #38bdf8, #0369a1) padding-box,
+        conic-gradient(from var(--giro, 0deg), var(--amarillo), var(--turquesa), var(--verde-claro), var(--amarillo)) border-box;
+    border-color: transparent;
+    box-shadow: 0 8px 22px rgba(0, 30, 70, 0.35), 0 0 18px rgba(250, 204, 21, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    text-shadow: 0 2px 4px rgba(0, 40, 80, 0.5);
+    animation: girarBorde 3s linear infinite, aparecerInstalar 0.5s ease-out both;
+    transition: transform 0.15s ease;
+}
+
+.boton-instalar:hover {
+    transform: translateY(-2px) scale(1.04);
+}
+
+.boton-instalar:active {
+    transform: scale(0.96);
+}
+
+.boton-instalar:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 4px;
+}
+
+/* Para que el ángulo del borde se pueda animar */
+@property --giro {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+}
+
+@keyframes girarBorde {
+    to { --giro: 360deg; }
+}
+
+@keyframes aparecerInstalar {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Aviso para iPhone: cajita de vidrio con instrucciones */
+.aviso-iphone {
+    margin: 18px auto 0;
+    max-width: 360px;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px dashed rgba(255, 255, 255, 0.5);
+    animation: aparecerInstalar 0.5s ease-out both;
+}
+
+.icono-compartir {
+    display: inline-block;
+    animation: flotar 2.4s ease-in-out infinite;
+}
