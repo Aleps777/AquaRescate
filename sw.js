@@ -12,7 +12,7 @@
 // Nombre de la caja donde se guardan los archivos.
 // IMPORTANTE: cada vez que cambies el juego y lo vuelvas a subir,
 // cambia este número (v2, v3...). Así los celulares tiran la copia vieja.
-const CACHE = "aquarescate-v1";
+const CACHE = "aquarescate-v2";
 
 // Lista de archivos que se guardan desde la primera visita.
 // (Las rutas son relativas a donde está este archivo, la carpeta principal)

@@ -10,6 +10,7 @@
 
 const btnInstalar = document.getElementById("btnInstalar");
 const avisoIphone = document.getElementById("avisoIphone");
+const avisoAndroid = document.getElementById("avisoAndroid");
 
 // Aquí guardamos el "permiso para instalar" que nos da el navegador
 let eventoInstalar = null;
@@ -54,6 +55,7 @@ function guardarPermisoInstalar(evento) {
     evento.preventDefault();       // que no salga el aviso del navegador solo; lo abrimos con nuestro botón
     eventoInstalar = evento;       // lo guardamos para usarlo al picar el botón
     btnInstalar.classList.remove("oculto");
+    avisoAndroid.classList.add("oculto"); // ya hay botón, no hace falta el aviso
 }
 
 // Al picar "Instalar app": sale la ventanita del celular que pregunta si instalar
@@ -71,6 +73,7 @@ function instalarApp() {
 function appInstalada() {
     eventoInstalar = null;
     btnInstalar.classList.add("oculto");
+    avisoAndroid.classList.add("oculto");
 }
 
 window.addEventListener("beforeinstallprompt", guardarPermisoInstalar);
@@ -81,3 +84,17 @@ btnInstalar.addEventListener("click", instalarApp);
 if (esIphone() && yaEstaInstalada() === false) {
     avisoIphone.classList.remove("oculto");
 }
+
+// ---------- 4) Aviso para otros celulares (Samsung Internet, Firefox...) ----------
+// Algunos navegadores nunca lanzan "beforeinstallprompt", así que nuestro
+// botón no aparece. Esperamos 3 segundos: si es un celular (pantalla táctil),
+// no es iPhone, no está instalada y no llegó el permiso, mostramos cómo
+// instalarla desde el menú del navegador.
+function revisarAvisoAndroid() {
+    const esCelular = window.matchMedia("(pointer: coarse)").matches;
+    if (esCelular && esIphone() === false && yaEstaInstalada() === false && eventoInstalar === null) {
+        avisoAndroid.classList.remove("oculto");
+    }
+}
+
+setTimeout(revisarAvisoAndroid, 3000);
