@@ -12,13 +12,6 @@ Hecho con **HTML, CSS y JavaScript puro** (sin librerías), dibujado en un `<can
 - **Contaminación:** cada basura que se escapa suma 10%; si llega a 100%, pierdes
 - **Meta:** supera los 5 niveles y derrota al jefe final
 
-## Instalarlo como app en el celular
-
-El juego es una **PWA** (app web): se puede instalar y abre sin la barra del navegador, incluso sin internet.
-
-- **Android (Chrome):** en el menú toca **📲 Instalar app** (o en el menú ⋮ de Chrome, "Instalar aplicación").
-- **iPhone (Safari):** toca **Compartir ⬆️** y luego **"Agregar a inicio"**.
-
 ## Estructura
 
 ```
@@ -29,8 +22,6 @@ Codigo/
   js/             → código del juego, repartido por partes
 img/              → imágenes
 datos.json        → datos sobre el cuidado del agua (se cargan con fetch al final)
-manifest.webmanifest → nombre, ícono y colores de la app (PWA)
-sw.js             → service worker: guarda los archivos para jugar sin internet
 ```
 
 Para probarlo en la computadora, abre la carpeta en VS Code y usa **Live Server** sobre `index.html` (con doble clic el `fetch` de `datos.json` no funciona).
