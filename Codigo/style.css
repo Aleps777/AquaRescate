@@ -927,3 +927,113 @@ kbd {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* =========================================================
+   CONTROLES PARA CELULAR (flechas en la pantalla)
+   Solo se ven en pantallas táctiles (pointer: coarse = se usa con el dedo).
+   ========================================================= */
+.controles-tactiles {
+    display: none;
+}
+
+.solo-tactil {
+    display: none !important;
+}
+
+@media (pointer: coarse) {
+    /* En el menú: mostrar la instrucción de celular y esconder la del teclado */
+    .solo-tactil {
+        display: flex !important;
+    }
+
+    .solo-teclado {
+        display: none !important;
+    }
+
+    /* Dejamos espacio abajo para las flechas, y el río se hace un poco más chico si hace falta */
+    :root {
+        --ancho-juego: min(800px, calc(100vw - 32px), calc((100vh - 360px) * 4 / 3));
+    }
+
+    #pantallaJuego {
+        padding-bottom: 210px;
+    }
+
+    /* Cruz de 4 flechas fija abajo, al centro */
+    .controles-tactiles {
+        position: fixed;
+        z-index: 5;                 /* debajo de la pantalla final (z-index 10) */
+        left: 50%;
+        bottom: max(14px, env(safe-area-inset-bottom));
+        transform: translateX(-50%);
+        display: grid;
+        grid-template-columns: repeat(3, 62px);
+        grid-template-rows: repeat(3, 62px);
+        grid-template-areas:
+            ".         arriba    ."
+            "izquierda .         derecha"
+            ".         abajo     .";
+        gap: 4px;
+        padding: 10px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 70%);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        /* Que el dedo no haga zoom, ni scroll, ni seleccione texto */
+        touch-action: none;
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+
+    .boton-direccion {
+        border: none;
+        border-radius: 18px;
+        font-family: inherit;
+        font-size: 1.5rem;
+        color: var(--blanco);
+        cursor: pointer;
+        touch-action: none;
+        -webkit-tap-highlight-color: transparent;
+        background: linear-gradient(180deg, #5eead4 0%, var(--turquesa) 45%, #0891b2 100%);
+        box-shadow:
+            0 5px 0 #0e7490,
+            0 8px 16px rgba(8, 145, 178, 0.45),
+            inset 0 2px 0 rgba(255, 255, 255, 0.55);
+        text-shadow: 0 2px 0 rgba(14, 116, 144, 0.7);
+        transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    /* Al presionarlo se "hunde" */
+    .boton-direccion:active {
+        transform: translateY(4px);
+        box-shadow:
+            0 1px 0 #0e7490,
+            0 3px 8px rgba(8, 145, 178, 0.4),
+            inset 0 2px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .boton-direccion.arriba    { grid-area: arriba; }
+    .boton-direccion.abajo     { grid-area: abajo; }
+    .boton-direccion.izquierda { grid-area: izquierda; }
+    .boton-direccion.derecha   { grid-area: derecha; }
+}
+
+/* Celular acostado: el río se ve con la altura normal y las flechas se van a la esquina izquierda */
+@media (pointer: coarse) and (orientation: landscape) {
+    :root {
+        --ancho-juego: min(800px, calc(100vw - 32px), calc((100vh - 150px) * 4 / 3));
+    }
+
+    #pantallaJuego {
+        padding-bottom: 16px;
+    }
+
+    .controles-tactiles {
+        left: max(14px, env(safe-area-inset-left));
+        transform: none;
+        grid-template-columns: repeat(3, 52px);
+        grid-template-rows: repeat(3, 52px);
+    }
+}

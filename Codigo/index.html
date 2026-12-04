@@ -40,7 +40,9 @@
             <p class="subtitulo">¡Limpia el río antes de que la contaminación llegue al 100%!</p>
 
             <div class="controles">
-                <div class="control">
+                <!-- En celular se ve esta línea en lugar de la del teclado (lo decide style.css) -->
+                <div class="control solo-tactil"><span class="icono">📱</span>Usa las <b>flechas de la pantalla</b> para moverte</div>
+                <div class="control solo-teclado">
                     <span class="teclas"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
                     <span class="o">o</span>
                     <span class="teclas"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
@@ -107,6 +109,15 @@
                 <p id="avisoTexto"></p>
                 <button id="btnComenzarNivel" class="boton">¡Comenzar!</button>
             </div>
+        </div>
+
+        <!-- Flechas para jugar en celular (solo se ven en pantallas táctiles, lo decide style.css).
+             data-direccion tiene el mismo nombre que usa el objeto teclas en teclado.js -->
+        <div id="controlesTactiles" class="controles-tactiles">
+            <button class="boton-direccion arriba" data-direccion="arriba" aria-label="Arriba">▲</button>
+            <button class="boton-direccion izquierda" data-direccion="izquierda" aria-label="Izquierda">◀</button>
+            <button class="boton-direccion derecha" data-direccion="derecha" aria-label="Derecha">▶</button>
+            <button class="boton-direccion abajo" data-direccion="abajo" aria-label="Abajo">▼</button>
         </div>
     </div>
 

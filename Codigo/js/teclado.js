@@ -55,3 +55,37 @@ function soltarTodasLasTeclas() {
 // keydown = cuando se aprieta una tecla, keyup = cuando se suelta
 document.addEventListener("keydown", teclaPresionada);
 document.addEventListener("keyup", teclaSoltada);
+
+// ===== FLECHAS PARA CELULAR =====
+// En el celular no hay teclado, así que hay 4 botones en la pantalla.
+// Cada botón tiene data-direccion="arriba" (o "abajo", "izquierda", "derecha"),
+// que es el mismo nombre que usa el objeto teclas. Así la lancha se mueve igual que con el teclado.
+const botonesDireccion = document.querySelectorAll(".boton-direccion");
+
+// Cuando se pone el dedo en un botón: esa dirección queda presionada
+function presionarBoton(evento) {
+    evento.preventDefault(); // evita que el celular haga zoom o seleccione texto
+    // dataset.direccion lee el atributo data-direccion del botón que se tocó
+    const direccion = evento.currentTarget.dataset.direccion;
+    teclas[direccion] = true; // teclas["arriba"] es lo mismo que teclas.arriba
+}
+
+// Cuando se quita el dedo: esa dirección se suelta
+function soltarBoton(evento) {
+    const direccion = evento.currentTarget.dataset.direccion;
+    teclas[direccion] = false;
+}
+
+// "pointer" sirve para dedo y para mouse.
+// pointerdown = tocar, pointerup = soltar, pointerleave = el dedo se salió del botón,
+// pointercancel = el celular canceló el toque (por ejemplo, llegó una notificación)
+for (let i = 0; i < botonesDireccion.length; i++) {
+    botonesDireccion[i].addEventListener("pointerdown", presionarBoton);
+    botonesDireccion[i].addEventListener("pointerup", soltarBoton);
+    botonesDireccion[i].addEventListener("pointerleave", soltarBoton);
+    botonesDireccion[i].addEventListener("pointercancel", soltarBoton);
+    // Evita el menú que sale al dejar el dedo presionado mucho tiempo
+    botonesDireccion[i].addEventListener("contextmenu", function (evento) {
+        evento.preventDefault();
+    });
+}
